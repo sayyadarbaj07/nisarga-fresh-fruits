@@ -19,10 +19,14 @@ const Home = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeFruit, setActiveFruit] = useState({ index: 0, data: FRUITS_DATA[0] });
   const scrollContainerRef = useRef(null);
+  const lastInteraction = useRef(Date.now());
 
   // Track scroll position for the 3D section
   useEffect(() => {
     const handleScroll = () => {
+      // Update interaction on scroll
+      lastInteraction.current = Date.now();
+
       if (!scrollContainerRef.current) return;
       const container = scrollContainerRef.current;
       const rect = container.getBoundingClientRect();
@@ -41,6 +45,48 @@ const Home = () => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Track other interactions (mouse, touch, keyboard)
+  useEffect(() => {
+    const updateInteraction = () => {
+      lastInteraction.current = Date.now();
+    };
+
+    const events = ['mousemove', 'mousedown', 'keydown', 'touchstart'];
+    events.forEach(event => window.addEventListener(event, updateInteraction, { passive: true }));
+
+    return () => {
+      events.forEach(event => window.removeEventListener(event, updateInteraction));
+    };
+  }, []);
+
+  // Auto-rotation timer
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const now = Date.now();
+      if (now - lastInteraction.current >= 10000) {
+        if (!scrollContainerRef.current) return;
+
+        const totalFruits = FRUITS_DATA.length;
+        const nextIndex = (activeFruit.index + 1) % totalFruits;
+        const container = scrollContainerRef.current;
+        const containerHeight = container.offsetHeight - window.innerHeight;
+
+        // Target progress slightly into the next fruit's zone
+        const targetProgress = nextIndex / totalFruits + 0.05;
+        const targetScroll = container.offsetTop + (targetProgress * containerHeight);
+
+        window.scrollTo({
+          top: targetScroll,
+          behavior: 'smooth'
+        });
+
+        // Note: window.scrollTo triggers 'scroll' event, which resets lastInteraction via handleScroll
+      }
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [activeFruit.index]);
 
   const handleFruitChange = useCallback((index, data) => {
     setActiveFruit({ index, data });
