@@ -1,0 +1,450 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans text-primary antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .text-gold-gradient {
+    background: linear-gradient(to right, #C5A059, #E5C185, #C5A059);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* ====== GLOBAL ====== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a1f10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C5A059;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1A4325;
+}
+
+/* ====== 3D HERO INTRO ====== */
+.hero-3d-intro {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-3d-intro-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0a1f10 0%, #1A4325 40%, #0D1A10 100%);
+}
+
+.hero-3d-intro-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 70% 50%, rgba(197, 160, 89, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(26, 67, 37, 0.3) 0%, transparent 50%);
+}
+
+/* ====== 3D FRUIT SHOWCASE SECTION ====== */
+.fruit-showcase-section {
+  position: relative;
+  height: 500vh;
+  /* 5 fruits x 100vh each */
+}
+
+.fruit-showcase-canvas-wrapper {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.fruit-showcase-bg {
+  position: absolute;
+  inset: 0;
+  transition: background 0.8s ease;
+}
+
+.fruit-showcase-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.fruit-showcase-info {
+  position: absolute;
+  left: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  pointer-events: none;
+  max-width: 420px;
+}
+
+/* Progress bar on right edge */
+.fruit-showcase-progress-bar {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.fruit-showcase-progress-fill {
+  width: 100%;
+  background: #C5A059;
+  border-radius: 2px;
+  transition: height 0.1s linear;
+}
+
+/* Side label */
+.fruit-showcase-side-label {
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  transform-origin: center;
+  z-index: 10;
+}
+
+.fruit-showcase-side-label span {
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ====== FRUIT INFO CARD ====== */
+.fruit-info-card {
+  color: white;
+  padding: 2rem 0;
+}
+
+.fruit-info-counter {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 1.5rem;
+}
+
+.fruit-info-counter-current {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #C5A059;
+  line-height: 1;
+}
+
+.fruit-info-counter-divider {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.3);
+  margin: 0 4px;
+}
+
+.fruit-info-counter-total {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 300;
+}
+
+.fruit-info-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+.fruit-info-badge-line {
+  width: 30px;
+  height: 1px;
+  background: #C5A059;
+}
+
+.fruit-info-badge-text {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #C5A059;
+  font-family: 'Inter', sans-serif;
+}
+
+.fruit-info-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1.2rem;
+  color: white;
+}
+
+.fruit-info-origin {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 1rem;
+}
+
+.fruit-info-origin-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  font-family: 'Inter', sans-serif;
+}
+
+.fruit-info-origin-value {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.fruit-info-description {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 300;
+  font-style: italic;
+  margin-bottom: 1.5rem;
+  max-width: 380px;
+}
+
+.fruit-info-progress {
+  width: 80px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  transform-origin: left;
+}
+
+.fruit-info-progress-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+}
+
+/* ====== SCROLL INDICATOR ====== */
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 20;
+}
+
+.scroll-indicator-text {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  font-family: 'Inter', sans-serif;
+}
+
+.scroll-indicator-line {
+  width: 1px;
+  height: 40px;
+  background: rgba(197, 160, 89, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-indicator-dot {
+  width: 3px;
+  height: 8px;
+  background: #C5A059;
+  border-radius: 2px;
+  position: absolute;
+  left: -1px;
+  top: 0;
+}
+
+/* ====== MINI 3D PRODUCT CANVAS ====== */
+.product-3d-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, rgba(26, 67, 37, 0.08) 0%, transparent 70%);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.product-3d-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* ====== NAVBAR TRANSPARENCY ====== */
+.navbar-transparent {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+.navbar-solid {
+  background: rgba(26, 67, 37, 0.95) !important;
+  backdrop-filter: blur(12px);
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+  .fruit-info-name {
+    font-size: 2rem;
+  }
+
+  .fruit-info-counter-current {
+    font-size: 2rem;
+  }
+
+  .fruit-showcase-info {
+    left: 5%;
+    right: 5%;
+    top: auto;
+    bottom: 10%;
+    transform: none;
+    max-width: 100%;
+  }
+
+  .fruit-showcase-side-label {
+    display: none;
+  }
+
+  .fruit-showcase-section {
+    height: 400vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .fruit-info-name {
+    font-size: 1.6rem;
+  }
+
+  .fruit-showcase-info {
+    bottom: 5%;
+  }
+}
+
+/* ====== STRAWBERRY PREMIUM UI ====== */
+.strawberry-premium-ui {
+  position: relative;
+  padding: 3rem;
+  border-radius: 20px;
+  overflow: visible;
+}
+
+.strawberry-glass-bg {
+  position: absolute;
+  inset: -10px;
+  background: rgba(212, 13, 26, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  z-index: -1;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.strawberry-signature-badge {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  background: #d40d1a;
+  color: white;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  padding: 6px 12px;
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgba(212, 13, 26, 0.4);
+  z-index: 20;
+}
+
+.strawberry-specs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.spec-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.spec-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 600;
+}
+
+.spec-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.spec-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.spec-dot.active {
+  background: #d40d1a;
+  box-shadow: 0 0 8px rgba(212, 13, 26, 0.8);
+}
+
+@media (max-width: 768px) {
+  .strawberry-premium-ui {
+    padding: 2rem;
+  }
+}
