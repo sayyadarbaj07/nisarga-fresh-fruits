@@ -56,8 +56,9 @@ const FRUITS_DATA = [
 
 const ScrollStage = ({ scrollProgress = 0, onFruitChange }) => {
     const fruitsRef = useRef([]);
-    const { camera } = useThree();
+    const { camera, viewport } = useThree();
     const prevFruitIndex = useRef(-1);
+    const isMobile = viewport.width < 6; // Rough estimate for mobile viewport in 3D units
 
     // Store refs for each fruit
     const setFruitRef = useCallback((index) => (el) => {
@@ -99,7 +100,7 @@ const ScrollStage = ({ scrollProgress = 0, onFruitChange }) => {
             let targetX = 0;
             let targetY = 0;
             let targetZ = 0;
-            let targetScale = 1.0;
+            let targetScale = isMobile ? 0.7 : 1.0;
             let targetRotY = fruitProgress * Math.PI * 2;
             let targetOpacity = 1;
 
@@ -108,13 +109,20 @@ const ScrollStage = ({ scrollProgress = 0, onFruitChange }) => {
                 const enterProgress = Math.min(fruitProgress * 3, 1); // Fast entrance
                 const exitProgress = Math.max(0, (fruitProgress - 0.7) / 0.3); // Fade out at end
 
-                targetX = (1 - enterProgress) * 4; // Slide in from right
-                targetScale = 0.8 + enterProgress * 0.7; // Scale up
-                targetY = -exitProgress * 2; // Drop down when leaving
+                if (isMobile) {
+                    // On mobile, keep more centered but higher to clear the info card at bottom
+                    targetX = (1 - enterProgress) * 3;
+                    targetY = 0.8 - exitProgress * 2; // Move up for mobile
+                    targetScale = (0.6 + enterProgress * 0.5) * 1.2;
+                } else {
+                    targetX = (1 - enterProgress) * 4; // Slide in from right
+                    targetScale = 0.8 + enterProgress * 0.7; // Scale up
+                    targetY = -exitProgress * 2; // Drop down when leaving
+                }
 
                 // Camera subtle dolly
-                const cameraDist = 5 - enterProgress * 0.8 + exitProgress * 0.5;
-                camera.position.z = cameraDist;
+                const cameraDist = isMobile ? 6 : (5 - enterProgress * 0.8 + exitProgress * 0.5);
+                camera.position.z += (cameraDist - camera.position.z) * 0.05;
             } else if (isPast) {
                 targetX = -5;
                 targetScale = 0.3;

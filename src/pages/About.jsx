@@ -76,21 +76,21 @@ const About = () => {
           >
             <div className="inline-flex items-center gap-4 mb-6">
               <div className="h-[1px] w-8 bg-accent"></div>
-              <span className="text-accent text-xs font-bold tracking-[0.4em] uppercase">
+              <span className="text-accent text-[10px] font-bold tracking-[0.4em] uppercase">
                 Since 1994
               </span>
               <div className="h-[1px] w-8 bg-accent"></div>
             </div>
 
-            <h1 className="text-white text-5xl md:text-7xl font-serif font-bold leading-tight mb-8">
+            <h1 className="text-white text-4xl md:text-5xl lg:text-7xl font-serif font-bold leading-[1.1] mb-8">
               The Legacy of{" "}
               <span className="italic bg-gradient-to-r from-accent via-[#E5C185] to-accent bg-clip-text text-transparent">
                 Premium Harvest
               </span>
             </h1>
 
-            <p className="text-slate-200 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto">
-              For three decades, FruitExport Pro has stood as a beacon of
+            <p className="text-slate-200 text-base md:text-lg lg:text-xl font-light leading-relaxed max-w-2xl mx-auto">
+              For three decades, Nisarga Fresh has stood as a beacon of
               quality in the international trade of nature's finest treasures.
             </p>
           </motion.div>
@@ -98,7 +98,7 @@ const About = () => {
       </section>
 
       {/* Our Story Section */}
-      <section className="py-32 px-6 md:px-12 bg-background-light">
+      <section className="py-16 md:py-32 px-6 md:px-12 bg-background-light">
         <div className="max-w-[1440px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
             <motion.div
@@ -118,7 +118,7 @@ const About = () => {
                 <p>
                   What started as a modest family orchard partnership has
                   evolved into a global network spanning six continents.
-                  FruitExport Pro was founded on the belief that the world
+                  Nisarga Fresh was founded on the belief that the world
                   deserves fruit that tastes as if it were plucked from the
                   branch just moments ago.
                 </p>

@@ -97,20 +97,20 @@ const Services = () => {
           >
             <div className="inline-flex items-center gap-4 mb-8">
               <div className="h-[1px] w-12 bg-accent"></div>
-              <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">
+              <span className="text-accent text-[10px] font-bold tracking-[0.3em] uppercase">
                 Tailored Trade Solutions
               </span>
               <div className="h-[1px] w-12 bg-accent"></div>
             </div>
 
-            <h1 className="text-white text-5xl md:text-7xl font-serif font-bold leading-tight mb-8">
+            <h1 className="text-white text-4xl md:text-5xl lg:text-7xl font-serif font-bold leading-[1.1] mb-8">
               Architecting the Future of <br />
               <span className="italic bg-gradient-to-r from-accent via-[#E5C185] to-accent bg-clip-text text-transparent">
                 Global Produce Trade
               </span>
             </h1>
 
-            <p className="text-slate-300 text-lg md:text-xl font-light mb-0 mx-auto max-w-2xl leading-relaxed">
+            <p className="text-slate-300 text-base md:text-lg lg:text-xl font-light mb-0 mx-auto max-w-2xl leading-relaxed">
               From deep-sea logistics to precision quality control, we provide
               the infrastructure that powers the world's most sophisticated
               fruit supply chains.
@@ -120,7 +120,7 @@ const Services = () => {
       </section>
 
       {/* Main Services Grid */}
-      <section className="py-32 px-6 md:px-12 bg-background-light">
+      <section className="py-16 md:py-32 px-6 md:px-12 bg-background-light">
         <div className="max-w-[1440px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-8">
             {mainServices.map((service, index) => (
@@ -211,7 +211,7 @@ const Services = () => {
 
               <p className="text-lg font-light text-slate-300 mb-12 leading-relaxed">
                 Our services aren't just operations; they're commitments.
-                FruitExport Pro integrates advanced real-time monitoring with
+                Nisarga Fresh integrates advanced real-time monitoring with
                 decades of logistical expertise to ensure that the integrity of
                 the harvest is maintained across every border.
               </p>
@@ -261,7 +261,7 @@ const Services = () => {
             </h2>
             <p className="text-slate-600 mb-12 font-light italic text-lg max-w-2xl mx-auto">
               Join the elite network of wholesalers and retailers who trust
-              FruitExport Pro for their seasonal procurement strategy.
+              Nisarga Fresh for their seasonal procurement strategy.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <button className="bg-primary text-white py-5 px-12 rounded-sm font-bold text-xs tracking-[0.3em] uppercase hover:bg-primary/90 transition-all shadow-xl">

@@ -50,8 +50,8 @@ const Contact = () => {
   return (
     <div className="bg-background-light pt-20">
       {/* Hero Section */}
-      <section className="relative pt-32 pb-24 bg-primary overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/3 h-full opacity-10 pointer-events-none">
+      <section className="relative pt-24 md:pt-32 pb-16 md:pb-24 bg-primary overflow-hidden">
+        <div className="absolute top-0 right-0 w-1/3 h-full opacity-[0.05] md:opacity-10 pointer-events-none">
           <img
             src="https://images.pexels.com/photos/8867431/pexels-photo-8867431.jpeg?auto=compress&fit=crop&w=800&q=80"
             alt="Background"
@@ -68,21 +68,21 @@ const Contact = () => {
           >
             <div className="flex items-center gap-4 mb-6">
               <div className="h-[1px] w-12 bg-accent"></div>
-              <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">
+              <span className="text-accent text-[10px] font-bold tracking-[0.3em] uppercase">
                 Global Logistics Center
               </span>
             </div>
 
-            <h1 className="text-white text-5xl md:text-7xl font-serif font-bold leading-tight mb-8">
+            <h1 className="text-white text-4xl md:text-5xl lg:text-7xl font-serif font-bold leading-[1.1] mb-8">
               Establish Your <br />
               <span className="italic bg-gradient-to-r from-accent via-[#E5C185] to-accent bg-clip-text text-transparent">
                 Global Presence
               </span>
             </h1>
 
-            <p className="text-slate-300 text-lg md:text-xl font-light leading-relaxed max-w-xl">
+            <p className="text-slate-300 text-base md:text-lg lg:text-xl font-light leading-relaxed max-w-xl">
               Our dedicated trade specialists are prepared to facilitate your
-              entry into the world's most exclusive fruit markets. Reach out to
+              entry into exclusive fruit markets. Reach out to
               discuss institutional partnerships or luxury supply chain
               solutions.
             </p>

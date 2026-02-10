@@ -102,30 +102,30 @@ const Products = () => {
           >
             <div className="flex items-center gap-4 mb-6">
               <div className="h-[1px] w-12 bg-accent"></div>
-              <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">
+              <span className="text-accent text-[10px] font-bold tracking-[0.3em] uppercase">
                 The Export Collection
               </span>
             </div>
 
-            <h1 className="text-white text-5xl md:text-7xl font-serif font-bold mb-8">
+            <h1 className="text-white text-4xl md:text-5xl lg:text-7xl font-serif font-bold mb-8 leading-[1.1]">
               Our{" "}
               <span className="italic bg-gradient-to-r from-accent via-[#E5C185] to-accent bg-clip-text text-transparent">
                 Premium Harvest
               </span>
             </h1>
 
-            <p className="text-slate-300 text-lg md:text-xl font-light leading-relaxed max-w-xl">
+            <p className="text-slate-300 text-base md:text-lg lg:text-xl font-light leading-relaxed max-w-xl">
               A curated selection of the world's most exceptional fruits,
-              now with interactive 3D previews. Hover to explore each variety.
+              now with interactive previews. Hand-picked and globally exported.
             </p>
           </motion.div>
         </div>
       </section>
 
       {/* Products Grid with 3D */}
-      <section className="py-24 px-6 md:px-12 bg-background-light">
+      <section className="py-16 md:py-24 px-6 md:px-12 bg-background-light">
         <div className="max-w-[1440px] mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
             {fruits.map((fruit, index) => (
               <motion.div
                 key={index}
